@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omaboryor Pageants 2026 - Registration</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:Arial, sans-serif;
+    color:#fff;
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    background: #000;
+}
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('bgimage.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(14px) brightness(0.6);
+    transform: scale(1.12);
+    z-index: -1;
+}
+header{
+    background:#050505;
+    border-bottom:2px solid #d4af37;
+    padding:22px 20px;
+    text-align:center;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.site-logo{
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #d4af37;
+    box-shadow: 0 0 18px rgba(212,175,55,0.45);
+    background: #000;
+}
+header h1{
+    color:#d4af37;
+    font-size:28px;
+}
+header p{
+    color:#aaa;
+    margin-top:2px;
+}
+.container{
+    width:94%;
+    max-width:1100px;
+    margin:30px auto;
+    position: relative;
+    z-index: 1;
+}
+.form-box{
+    background:rgba(18,18,18,0.88);
+    border:1px solid #3d3215;
+    border-radius:15px;
+    padding:25px;
+    backdrop-filter: blur(2px);
+}
+.section-title{
+    color:#d4af37;
+    margin:25px 0 15px;
+    border-bottom:1px solid #403613;
+    padding-bottom:8px;
+}
+.section-title:first-child{
+    margin-top:0;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+.field{
+    display:flex;
+    flex-direction:column;
+}
+.field.full{
+    grid-column:1/-1;
+}
+label{
+    color:#ddd;
+    font-size:14px;
+    margin-bottom:7px;
+}
+label span{
+    color:#ff4444;
+}
+input,select,textarea{
+    width:100%;
+    padding:13px;
+    border-radius:7px;
+    border:1px solid #444;
+    background:#080808;
+    color:#fff;
+    outline:none;
+}
+input:focus,select:focus,textarea:focus{
+    border-color:#d4af37;
+}
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+.photo-area{
+    display:flex;
+    gap:25px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+.photo-preview{
+    width:210px;
+    height:250px;
+    border:2px dashed #d4af37;
+    border-radius:10px;
+    background:#050505;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+.photo-preview span{
+    color:#777;
+    text-align:center;
+}
+.photo-preview img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+}
+.upload{
+    flex:1;
+    min-width:250px;
+    background:#0a0a0a;
+    border:1px solid #333;
+    padding:20px;
+    border-radius:10px;
+}
+.buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+button{
+    padding:14px 22px;
+    border:0;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.register{
+    background:#d4af37;
+    color:#000;
+}
+.clear{
+    background:#333;
+    color:#fff;
+}
+.contestants{
+    margin-top:45px;
+}
+.contestants h2{
+    color:#d4af37;
+    margin-bottom:5px;
+}
+.count{
+    color:#999;
+    margin-bottom:20px;
+}
+.search{
+    margin-bottom:20px;
+}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+    gap:20px;
+}
+.card{
+    background:#111;
+    border:1px solid #3d3215;
+    border-radius:15px;
+    overflow:hidden;
+}
+.card-photo{
+    height:330px;
+    background:#222;
+    position:relative;
+}
+.card-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.category{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:#d4af37;
+    color:#000;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+.number{
+    position:absolute;
+    right:10px;
+    top:10px;
+    background:#000;
+    color:#d4af37;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+.card-content{
+    padding:18px;
+}
+.card-content h3{
+    color:#d4af37;
+    font-size:23px;
+    margin-bottom:5px;
+}
+.card-content p{
+    color:#bbb;
+    margin:7px 0;
+    font-size:14px;
+}
+.card-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:15px;
+}
+.card-buttons button{
+    padding:10px;
+}
+.print{
+    background:#d4af37;
+    color:#000;
+}
+.edit{
+    background:#333;
+    color:#fff;
+}
+.delete{
+    background:#651515;
+    color:#fff;
+    grid-column:1/-1;
+}
+.message{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#171717;
+    border-left:4px solid #d4af37;
+    padding:15px 20px;
+    border-radius:7px;
+    transform:translateX(150%);
+    transition:.3s;
+    z-index:9999;
+}
+.message.show{
+    transform:translateX(0);
+}
+.empty{
+    border:1px dashed #444;
+    padding:40px;
+    text-align:center;
+    color:#777;
+    border-radius:10px;
+}
+@media(max-width:700px){
+   .grid{grid-template-columns:1fr;}
+   .field.full{grid-column:auto;}
+   .form-box{padding:18px;}
+    header h1{font-size:22px;}
+   .photo-area{justify-content:center;}
+   .upload{width:100%;}
+   .site-logo{width:85px;height:85px;}
+}
+@media(min-width:900px){
+   .site-logo{width:130px;height:130px;}
+}
+@media print{
+    body *{visibility:hidden;}
+   .printing,.printing *{visibility:visible;}
+   .printing{position:absolute;left:0;top:0;width:100%;}
+}
+</style>
+</head>
+<body background-image: url('logo.jpg')>
+
+<header>  
+        <img src="logo.jpg" alt="SFG Logo" class="site-logo">  
+    <h1>OMABORYOR PAGEANTS 2026</h1>
+    <p>Official Contestant Registration</p>
+</header>
+
+<div class="container">
+<form class="form-box" id="registrationForm">
+    <input type="hidden" id="editingId">
+    <h3 class="section-title">1. Contestant Category</h3>
+    <div class="grid">
+        <div class="field">
+            <label>Contestant Category <span>*</span></label>
+            <select id="category">
+                <option value="">-- Select Category --</option>
+                <option value="Queen">Queen</option>
+                <option value="King">King</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Contestant Number</label>
+            <input type="text" id="contestantNumber" readonly>
+        </div>
+    </div>
+    <h3 class="section-title">2. Personal Information</h3>
+    <div class="grid">
+        <div class="field"><label>First Name <span>*</span></label><input type="text" id="firstName" placeholder="First name"></div>
+        <div class="field"><label>Middle Name</label><input type="text" id="middleName" placeholder="Middle name"></div>
+        <div class="field"><label>Last Name <span>*</span></label><input type="text" id="lastName" placeholder="Last name"></div>
+        <div class="field"><label>Date of Birth <span>*</span></label><input type="date" id="dob"></div>
+        <div class="field"><label>Gender <span>*</span></label><select id="gender"><option value="">-- Select Gender --</option><option value="Female">Female</option><option value="Male">Male</option></select></div>
+        <div class="field"><label>Nationality</label><input type="text" id="nationality" value="Ghanaian"></div>
+        <div class="field"><label>Hometown</label><input type="text" id="hometown" placeholder="Hometown"></div>
+        <div class="field"><label>Residential Address</label><input type="text" id="address" placeholder="Residential address"></div>
+    </div>
+    <h3 class="section-title">3. Contact Information</h3>
+    <div class="grid">
+        <div class="field"><label>Phone Number <span>*</span></label><input type="tel" id="phone" placeholder="0200000000"></div>
+        <div class="field"><label>Email</label><input type="email" id="email" placeholder="example@email.com"></div>
+        <div class="field"><label>WhatsApp Number</label><input type="tel" id="whatsapp"></div>
+        <div class="field"><label>Social Media Handle</label><input type="text" id="social" placeholder="@username"></div>
+    </div>
+    <h3 class="section-title">4. Parent / Guardian</h3>
+    <div class="grid">
+        <div class="field"><label>Parent / Guardian Name</label><input type="text" id="guardianName"></div>
+        <div class="field"><label>Relationship</label><select id="relationship"><option value="">-- Select --</option><option>Father</option><option>Mother</option><option>Guardian</option><option>Other</option></select></div>
+        <div class="field"><label>Guardian Phone</label><input type="tel" id="guardianPhone"></div>
+        <div class="field"><label>Guardian Email</label><input type="email" id="guardianEmail"></div>
+    </div>
+    <h3 class="section-title">5. Pageant Information</h3>
+    <div class="grid">
+        <div class="field"><label>Region</label><input type="text" id="region" placeholder="Region"></div>
+        <div class="field"><label>School / Institution</label><input type="text" id="school"></div>
+        <div class="field"><label>Occupation</label><input type="text" id="occupation"></div>
+        <div class="field"><label>Talent</label><input type="text" id="talent" placeholder="Singing, dancing, etc."></div>
+        <div class="field full"><label>Why do you want to participate?</label><textarea id="motivation"></textarea></div>
+    </div>
+    <h3 class="section-title">6. Contestant Photo</h3>
+    <div class="photo-area">
+        <div class="photo-preview" id="photoPreview"><span>PHOTO<br>WILL APPEAR HERE</span></div>
+        <div class="upload">
+            <label>Select Contestant Photo <span>*</span></label>
+            <input type="file" id="photo" accept="image/*">
+            <p style="color:#777;margin-top:10px;">The selected image will appear in the photo box.</p>
+        </div>
+    </div>
+    <h3 class="section-title">7. Declaration</h3>
+    <div style="background:#090909;padding:15px;border-radius:8px;border:1px solid #333;">
+        <label style="display:flex;gap:10px;cursor:pointer;">
+            <input type="checkbox" id="declaration" style="width:auto;">
+            <span>I confirm that the information provided is correct and I agree to the rules and regulations of Omaboryor Pageants.</span>
+        </label>
+    </div>
+    <div class="buttons">
+        <button type="submit" class="register" id="submitButton">REGISTER CONTESTANT</button>
+        <button type="button" class="clear" onclick="clearForm()">CLEAR FORM</button>
+    </div>
+</form>
+<section class="contestants">
+    <h2>Registered Contestants</h2>
+    <p class="count" id="count">0 contestants</p>
+    <input class="search" type="search" id="search" placeholder="Search contestant..." oninput="displayCards()">
+    <div class="cards" id="cards"></div>
+</section>
+</div>
+<div class="message" id="message"></div>
+<script>
+const STORAGE_KEY = "OMABORYOR_CONTESTANTS";
+let contestants = [];
+try{ contestants = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch(error){ contestants = []; }
+const form = document.getElementById("registrationForm");
+const photoInput = document.getElementById("photo");
+const photoPreview = document.getElementById("photoPreview");
+let selectedPhoto = "";
+function getNextNumber(){
+    if(contestants.length === 0){ return "OM-001"; }
+    let highest = 0;
+    contestants.forEach(function(c){
+        const number = parseInt(String(c.contestantNumber).replace(/\D/g,""));
+        if(number > highest){ highest = number; }
+    });
+    return "OM-" + String(highest + 1).padStart(3,"0");
+}
+document.getElementById("contestantNumber").value = getNextNumber();
+photoInput.addEventListener("change", function(){
+    const file = this.files[0];
+    if(!file){ return; }
+    if(!file.type.startsWith("image/")){
+        showMessage("Please select an image file.");
+        this.value = "";
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(event){
+        const image = new Image();
+        image.onload = function(){
+            const canvas = document.createElement("canvas");
+            const maxWidth = 700;
+            const maxHeight = 900;
+            let width = image.width;
+            let height = image.height;
+            if(width > maxWidth){
+                height = height * (maxWidth / width);
+                width = maxWidth;
+            }
+            if(height > maxHeight){
+                width = width * (maxHeight / height);
+                height = maxHeight;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(image, 0, 0, width, height);
+            selectedPhoto = canvas.toDataURL("image/jpeg", 0.82);
+            photoPreview.innerHTML = "";
+            const previewImage = document.createElement("img");
+            previewImage.src = selectedPhoto;
+            previewImage.alt = "Contestant Photo";
+            photoPreview.appendChild(previewImage);
+        };
+        image.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+});
+function value(id){ return document.getElementById(id).value.trim(); }
+function validateForm(){
+    const requiredFields = [
+        { id:"category", name:"Contestant Category" },
+        { id:"firstName", name:"First Name" },
+        { id:"lastName", name:"Last Name" },
+        { id:"dob", name:"Date of Birth" },
+        { id:"gender", name:"Gender" },
+        { id:"phone", name:"Phone Number" }
+    ];
+    for(const field of requiredFields){
+        const element = document.getElementById(field.id);
+        if(!element.value.trim()){
+            element.focus();
+            showMessage("Please enter/select " + field.name);
+            return false;
+        }
+    }
+    const editingId = value("editingId");
+    if(!editingId &&!selectedPhoto){
+        showMessage("Please upload the contestant photo.");
+        photoInput.focus();
+        return false;
+    }
+    if(!document.getElementById("declaration").checked){
+        showMessage("Please accept the declaration.");
+        return false;
+    }
+    return true;
+}
+form.addEventListener("submit", function(event){
+    event.preventDefault();
+    if(!validateForm()){ return; }
+    const editingId = value("editingId");
+    const oldContestant = contestants.find(c => c.id === editingId);
+    const contestant = {
+        id: editingId || Date.now().toString(),
+        contestantNumber: value("contestantNumber"),
+        category: value("category"),
+        firstName: value("firstName"),
+        middleName: value("middleName"),
+        lastName: value("lastName"),
+        dob: value("dob"),
+        gender: value("gender"),
+        nationality: value("nationality"),
+        hometown: value("hometown"),
+        address: value("address"),
+        phone: value("phone"),
+        email: value("email"),
+        whatsapp: value("whatsapp"),
+        social: value("social"),
+        guardianName: value("guardianName"),
+        relationship: value("relationship"),
+        guardianPhone: value("guardianPhone"),
+        guardianEmail: value("guardianEmail"),
+        region: value("region"),
+        school: value("school"),
+        occupation: value("occupation"),
+        talent: value("talent"),
+        motivation: value("motivation"),
+        photo: selectedPhoto || (oldContestant? oldContestant.photo : ""),
+        registeredAt: oldContestant? oldContestant.registeredAt : new Date().toISOString()
+    };
+    if(editingId){
+        const index = contestants.findIndex(c => c.id === editingId);
+        if(index!== -1){ contestants[index] = contestant; }
+        showMessage("Contestant updated successfully!");
+    }else{
+        contestants.push(contestant);
+        showMessage("Contestant registered successfully!");
+    }
+    try{
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(contestants));
+    }catch(error){
+        console.error(error);
+        showMessage("Could not save contestant. The browser storage may be full.");
+        return;
+    }
+    displayCards();
+    clearForm();
+    document.querySelector(".contestants").scrollIntoView({ behavior:"smooth" });
+});
+function displayCards(){
+    const cards = document.getElementById("cards");
+    const search = document.getElementById("search").value.toLowerCase().trim();
+    const filtered = contestants.filter(function(c){
+        const text = (c.firstName + " " + c.middleName + " " + c.lastName + " " + c.category + " " + c.contestantNumber + " " + c.region).toLowerCase();
+        return text.includes(search);
+    });
+    document.getElementById("count").textContent = contestants.length + (contestants.length === 1? " contestant" : " contestants");
+    if(filtered.length === 0){
+        cards.innerHTML = `<div class="empty"><h3>No contestants registered yet</h3><p style="margin-top:8px;">Registered contestants will appear here automatically.</p></div>`;
+        return;
+    }
+    cards.innerHTML = filtered.map(createCard).join("");
+}
+function createCard(c){
+    const fullName = [c.firstName, c.middleName, c.lastName].filter(Boolean).join(" ");
+    return `<div class="card"><div class="card-photo"><img src="${c.photo}" alt="${escapeHTML(fullName)}"><div class="category">${escapeHTML(c.category)}</div><div class="number">${escapeHTML(c.contestantNumber)}</div></div><div class="card-content"><h3>${escapeHTML(fullName)}</h3><p><strong>Gender:</strong> ${escapeHTML(c.gender || "-")}</p><p><strong>Date of Birth:</strong> ${escapeHTML(c.dob || "-")}</p><p><strong>Phone:</strong> ${escapeHTML(c.phone || "-")}</p><p><strong>Region:</strong> ${escapeHTML(c.region || "-")}</p><p><strong>School:</strong> ${escapeHTML(c.school || "-")}</p><p><strong>Talent:</strong> ${escapeHTML(c.talent || "-")}</p><div class="card-buttons"><button class="print" onclick="printCard('${c.id}')">PRINT CARD</button><button class="edit" onclick="editContestant('${c.id}')">EDIT</button><button class="delete" onclick="deleteContestant('${c.id}')">DELETE</button></div></div></div>`;
+}
+function editContestant(id){
+    const c = contestants.find(x => x.id === id);
+    if(!c){ return; }
+    document.getElementById("editingId").value = c.id;
+    document.getElementById("contestantNumber").value = c.contestantNumber;
+    const fields = ["category","firstName","middleName","lastName","dob","gender","nationality","hometown","address","phone","email","whatsapp","social","guardianName","relationship","guardianPhone","guardianEmail","region","school","occupation","talent","motivation"];
+    fields.forEach(function(id){ document.getElementById(id).value = c[id] || ""; });
+    selectedPhoto = c.photo || "";
+    if(selectedPhoto){ photoPreview.innerHTML = `<img src="${selectedPhoto}" alt="Contestant Photo">`; }
+    document.getElementById("declaration").checked = true;
+    document.getElementById("submitButton").textContent = "UPDATE CONTESTANT";
+    window.scrollTo({ top:0, behavior:"smooth" });
+    showMessage("You are editing " + c.contestantNumber);
+}
+function deleteContestant(id){
+    const c = contestants.find(x => x.id === id);
+    if(!c){ return; }
+    const name = c.firstName + " " + c.lastName;
+    const answer = confirm("Delete " + name + " (" + c.contestantNumber + ")?");
+    if(!answer){ return; }
+    contestants = contestants.filter(x => x.id!== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(contestants));
+    displayCards();
+    showMessage("Contestant deleted.");
+}
+function clearForm(){
+    form.reset();
+    document.getElementById("editingId").value = "";
+    document.getElementById("nationality").value = "Ghanaian";
+    document.getElementById("contestantNumber").value = getNextNumber();
+    selectedPhoto = "";
+    photoInput.value = "";
+    photoPreview.innerHTML = `<span>PHOTO<br>WILL APPEAR HERE</span>`;
+    document.getElementById("submitButton").textContent = "REGISTER CONTESTANT";
+}
+function printCard(id){
+    const c = contestants.find(x => x.id === id);
+    if(!c){ return; }
+    const fullName = [c.firstName, c.middleName, c.lastName].filter(Boolean).join(" ");
+    const printWindow = window.open("", "_blank", "width=700,height=800");
+    printWindow.document.write(`<!DOCTYPE html><html><head><title>${escapeHTML(c.contestantNumber)}</title><style>body{font-family:Arial;background:#eee;padding:30px;}.card{width:500px;margin:auto;background:white;border:8px solid #d4af37;border-radius:15px;overflow:hidden;}.head{background:#080808;color:#d4af37;text-align:center;padding:20px;}.photo{width:200px;height:240px;margin:20px auto;border:4px solid #d4af37;}.photo img{width:100%;height:100%;object-fit:cover;}h2{text-align:center;color:#111;}.category{text-align:center;color:#777;margin:5px;}.info{padding:20px;}.info p{padding:8px;border-bottom:1px solid #ddd;}.footer{background:#080808;color:#d4af37;text-align:center;padding:15px;}</style></head><body><div class="card"><div class="head"><h1>OMABORYOR PAGEANTS</h1><p>OFFICIAL CONTESTANT CARD 2026</p></div><div class="photo"><img src="${c.photo}" alt="Contestant Photo"></div><h2>${escapeHTML(fullName)}</h2><div class="category">${escapeHTML(c.category)} - ${escapeHTML(c.contestantNumber)}</div><div class="info"><p><strong>Date of Birth:</strong> ${escapeHTML(c.dob || "-")}</p><p><strong>Gender:</strong> ${escapeHTML(c.gender || "-")}</p><p><strong>Phone:</strong> ${escapeHTML(c.phone || "-")}</p><p><strong>Region:</strong> ${escapeHTML(c.region || "-")}</p><p><strong>School:</strong> ${escapeHTML(c.school || "-")}</p><p><strong>Talent:</strong> ${escapeHTML(c.talent || "-")}</p></div><div class="footer">OFFICIAL OMABORYOR PAGEANTS CONTESTANT</div></div><script>window.onload = function(){ window.print(); };<\/script></body></html>`);
+    printWindow.document.close();
+}
+let messageTimer;
+function showMessage(text){
+    const box = document.getElementById("message");
+    box.textContent = text;
+    box.classList.add("show");
+    clearTimeout(messageTimer);
+    messageTimer = setTimeout(function(){ box.classList.remove("show"); }, 3500);
+}
+function escapeHTML(text){
+    return String(text || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+}
+displayCards();
+</script>
+</body>
+</html>
